@@ -1,0 +1,9 @@
+/.git
+/.github
+/.idea
+/.vscode
+/.env
+/vendor
+/node_modules
+/.phpunit.cache
+/coverage
