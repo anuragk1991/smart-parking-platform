@@ -1,8 +1,8 @@
 FROM composer:2 AS composer
 FROM php:8.3-fpm-alpine
 
-RUN apk add --no-cache $PHPIZE_DEPS postgresql-dev linux-headers \
-    && docker-php-ext-install pdo_pgsql opcache pcntl \
+RUN apk add --no-cache $PHPIZE_DEPS postgresql-dev linux-headers oniguruma-dev libxml2-dev \
+    && docker-php-ext-install pdo_pgsql opcache pcntl mbstring xml \
     && pecl install redis \
     && docker-php-ext-enable redis \
     && apk del $PHPIZE_DEPS
