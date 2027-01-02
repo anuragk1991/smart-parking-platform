@@ -3,7 +3,6 @@
 namespace Tests\Feature;
 
 use App\Models\ParkingFacility;
-use App\Models\ParkingFloor;
 use App\Models\ParkingSpace;
 use Illuminate\Database\QueryException;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -34,6 +33,18 @@ class ParkingFacilitySchemaTest extends TestCase
         $this->assertSame(ParkingSpace::STATUS_AVAILABLE, $space->status);
         $this->assertTrue($space->is_active);
         $this->assertSame(1, $facility->floors()->count());
+    }
+
+    public function test_floor_number_must_be_positive(): void
+    {
+        $facility = ParkingFacility::query()->create(['name' => 'West Garage']);
+
+        $this->expectException(QueryException::class);
+
+        $facility->floors()->create([
+            'floor_number' => 0,
+            'name' => 'Invalid',
+        ]);
     }
 
     public function test_floor_number_is_unique_within_a_facility(): void
