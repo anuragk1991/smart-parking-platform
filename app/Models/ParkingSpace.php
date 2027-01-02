@@ -32,6 +32,12 @@ class ParkingSpace extends Model
         'is_active',
     ];
 
+    protected $attributes = [
+        'space_type' => self::TYPE_STANDARD,
+        'status' => self::STATUS_AVAILABLE,
+        'is_active' => true,
+    ];
+
     protected function casts(): array
     {
         return ['is_active' => 'boolean'];
