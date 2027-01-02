@@ -2,6 +2,7 @@
 
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
@@ -24,8 +25,13 @@ return new class extends Migration
             $table->timestampsTz();
 
             $table->unique(['facility_id', 'floor_number']);
-            $table->check('floor_number > 0');
         });
+
+        DB::statement(
+            'ALTER TABLE parking_floors
+             ADD CONSTRAINT parking_floors_floor_number_positive
+             CHECK (floor_number > 0)'
+        );
 
         Schema::create('parking_spaces', function (Blueprint $table): void {
             $table->id();
@@ -38,9 +44,19 @@ return new class extends Migration
 
             $table->unique(['floor_id', 'code']);
             $table->index(['floor_id', 'is_active', 'status'], 'parking_spaces_allocation_idx');
-            $table->check("space_type IN ('standard', 'accessible', 'ev', 'motorcycle')");
-            $table->check("status IN ('available', 'occupied', 'out_of_service')");
         });
+
+        DB::statement(
+            "ALTER TABLE parking_spaces
+             ADD CONSTRAINT parking_spaces_space_type_check
+             CHECK (space_type IN ('standard', 'accessible', 'ev', 'motorcycle'))"
+        );
+
+        DB::statement(
+            "ALTER TABLE parking_spaces
+             ADD CONSTRAINT parking_spaces_status_check
+             CHECK (status IN ('available', 'occupied', 'out_of_service'))"
+        );
     }
 
     public function down(): void
